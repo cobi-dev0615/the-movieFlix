@@ -1,18 +1,43 @@
-const Recommended = () => {
+import { Link } from 'react-router-dom'
+import { getAverageRatings } from '../misc'
+
+const Recommended = ({ recommendations: { results } }) => {
+	console.log(results)
 	return (
 		<section class='recommended-movie'>
 			<div class='container'>
 				<h2>You should also watch</h2>
 
 				<div class='recommend'>
-					<article>
-						<a href='#' title='coco'>
-							<img
-								src='https://m.media-amazon.com/images/M/MV5BYjQ5NjM0Y2YtNjZkNC00ZDhkLWJjMWItN2QyNzFkMDE3ZjAxXkEyXkFqcGdeQXVyODIxMzk5NjA@._V1_FMjpg_UX1000_.jpg'
-								alt=''
-							/>
-						</a>
-					</article>
+					{results.map(
+						({ id, title, poster_path, vote_average, name }) => (
+							<article key={id}>
+								<Link to={`/${id}`} title={title}>
+									<img
+										src={`https://image.tmdb.org/t/p/original${poster_path}`}
+										alt={title}
+									/>
+								</Link>
+
+								<div className='movie-info'>
+									<h3>{title ?? name}</h3>
+									<div className='movie-other-info'>
+										<p className='movie-rating'>
+											<span
+												className={
+													vote_average
+														? getAverageRatings(vote_average)
+														: null
+												}>
+												{vote_average}
+											</span>
+											/10
+										</p>
+									</div>
+								</div>
+							</article>
+						)
+					)}
 				</div>
 			</div>
 		</section>
